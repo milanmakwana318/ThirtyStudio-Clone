@@ -1,0 +1,13 @@
+basic react app
+tailwind css
+creat react app
+download images from thirtysixstudio.com
+make image in array 
+creat canvas component 
+  load fisrt 150 images and show in the canvas
+  make canvas dynamic so that it load 150 image from desired index
+  reuse canvas component to create a bew canvas as many time as we want 
+
+
+
+  
