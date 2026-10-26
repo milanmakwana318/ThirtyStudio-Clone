@@ -7,6 +7,7 @@ import gsap from 'gsap'
 
 import CircularText from "./CircularText"
 
+
 const App = () => {
 
   const [showCanva, setshowCanvas] = useState(false);
@@ -95,14 +96,14 @@ const App = () => {
 
         <div className="w-full h-screen font-['Helvetica_Now_Display relative z-1']" style={{ color: colorTheme.color, transition: colorTheme.transition, transitionDuration: `${colorTheme.duration}s` }}>
           {/* Navigation */}
-          <nav className='flex items-center justify-between p-10  w-full '>
-            <div className='brand text-4xl font-bold' >ThirstyStudio</div>
+          <nav className='flex items-center justify-between p-10  w-full ' style={{ color: colorTheme.color, transition: colorTheme.transition, transitionDuration: `${colorTheme.duration}s` }}>
+            <div className='brand text-4xl font-bold' >Thirtysixstudio</div>
 
             <div className='links flex gap-15'>
-              {['Home', 'About', 'Projects', 'Contact'].map((item, index) => (
+              {['What we do', 'Who we are', 'How we give back', 'Talk to us'].map((item, index) => (
                 <a
                   key={index}
-                  href={`#${item.toLowerCase()}`} className='text-xl hover:underline hover:scale-105 transition duration-300'>
+                  href={`#${item.toLowerCase().replace(/ /g, '-')}`} className='text-sm uppercase tracking-widest hover:opacity-60 transition duration-300' style={{ color: colorTheme.color }}>
                   {item}
                 </a>
               ))}
@@ -119,19 +120,19 @@ const App = () => {
               <p className='mt-10 text-[1.6rem]'>Scroll</p>
             </div>
 
-            <CircularText />
+            <CircularText color={colorTheme.color} />
           </div>
 
           <div className='w-full mt-30 px-20  '>
             <h1 ref={headingref}
-              className='text-[16rem] font-normal absolute bottom-0 tracking-tight leading-none' >
+              className='text-[16rem] font-normal absolute bottom-0 tracking-tight leading-none cursor-pointer select-none' >
               Thirtysixstudio
             </h1>
           </div>
         </div>
       </div>
 
-      <div className="w-full h-screen  overflow-y-hidden border-t-2 border-b-2 border-white relative z-1 " style={{ color: colorTheme.color, transition: colorTheme.transition, transitionDuration: `${colorTheme.duration}s` }}>
+      <div className="w-full h-screen  overflow-y-hidden border-t-2 border-b-2 relative z-1 " style={{ color: colorTheme.color, borderColor: colorTheme.color, transition: colorTheme.transition, transitionDuration: `${colorTheme.duration}s` }}>
 
 
 
@@ -191,28 +192,28 @@ const App = () => {
         </div>
       </div>
 
-      <div className='border-t-2 h-[50vh]  border-white z-1 relative w-full flex justify-center '>
+      <div className='border-t-2 h-[50vh] z-1 relative w-full flex justify-center ' style={{ borderColor: colorTheme.color }}>
         <div className='h-full w-[40vw]  relative  z-1 py-8 flex gap-10 justify-center items-center flex-col' style={{ color: colorTheme.color, transition: colorTheme.transition, transitionDuration: `${colorTheme.duration}s` }}>
           <input style={{
-            border: "3px solid white",
+            border: `3px solid ${colorTheme.color}`,
             color: colorTheme.color,
             backgroundColor: colorTheme.background,
             transition: colorTheme.transition,
             transitionDuration: `${colorTheme.duration}s`
           }}
             className='h-[5vh] w-[40vw] px-5 py-2 rounded-2xl '
-            type="text" name="" id="" placeholder='Name*' />
+            type="text" name="name" id="inputName" placeholder='Name*' />
           <input style={{
-            border: "3px solid white",
+            border: `3px solid ${colorTheme.color}`,
             color: colorTheme.color,
             backgroundColor: colorTheme.background,
             transition: colorTheme.transition,
             transitionDuration: `${colorTheme.duration}s`
           }}
             className='h-[5vh] w-[40vw] px-5 py-2 rounded-2xl'
-            type="text" name="" id="" placeholder='Name*' />
+            type="email" name="email" id="inputEmail" placeholder='Email*' />
 
-          <select value="" className='h-[5vh] w-[40vw] px-5 py-2 rounded-2xl' style={{ border: "3px solid white", color: colorTheme.color, backgroundColor: colorTheme.background, transition: colorTheme.transition, transitionDuration: `${colorTheme.duration}s` }}>
+          <select id="selectTopic" className='h-[5vh] w-[40vw] px-5 py-2 rounded-2xl' style={{ border: `3px solid ${colorTheme.color}`, color: colorTheme.color, backgroundColor: colorTheme.background, transition: colorTheme.transition, transitionDuration: `${colorTheme.duration}s` }}>
 
             <option name="" id="sl1"
             > Talk About a Projects</option>

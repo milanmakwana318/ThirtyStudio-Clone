@@ -49,15 +49,22 @@ const Canvas = ({ details }) => {
     // this is to ensure that the index does not exceed the length of canvasImages array
 
 
-    image.src = canvasImages[index]
+    const safeIndex = index % canvasImages.length
+    const src = canvasImages[safeIndex]
+    if (!src) return
+
+    image.src = src
     image.onload = () => {
       canvas.width = canvas.offsetWidth * scale
       canvas.height = canvas.offsetHeight * scale
       canvas.style.width = canvas.offsetWidth + 'px'
       canvas.style.height = canvas.offsetHeight + 'px'
       ctx.scale(scale, scale)
-      // ctx.clearRect(0, 0, canvas.offsetWidth, canvas.offsetHeight)
+      ctx.clearRect(0, 0, canvas.offsetWidth, canvas.offsetHeight)
       ctx.drawImage(image, 0, 0, canvas.offsetWidth, canvas.offsetHeight)
+    }
+    image.onerror = () => {
+      console.warn('Failed to load canvas image:', src)
     }
   }, [index])
 

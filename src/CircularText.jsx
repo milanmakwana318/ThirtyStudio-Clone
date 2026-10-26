@@ -2,7 +2,7 @@ import React, { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
-const CircularText = () => {
+const CircularText = ({ color = "white" }) => {
   const textRef = useRef(null);
 
   useGSAP(() => {
@@ -36,7 +36,7 @@ const CircularText = () => {
         </defs>
 
         <text
-          fill="white"
+          fill={color}
           fontSize="14"
           letterSpacing="3"
         >
